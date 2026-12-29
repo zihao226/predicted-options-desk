@@ -42,6 +42,15 @@ your own machine or server using `PREDICTED_API_URL` (defaults to `https://api.p
 Slow momentum tuned for MPPM(gamma = 10): moving-average crossover with a
 two-cycle confirmation before acting and a small max position per symbol,
 long-or-flat only (no leverage, so no liquidation). See `node/bot.mjs`.
+- Options use a faster 6/24 moving-average pair than the other desks:
+  five-minute bars make the slow 12/48 crossover arrive too late.
+- A cross still waits for two straight confirming cycles before any
+  order goes out; one noisy print never opens a position on its own.
+- Deribit BTC and ETH options trade around the clock, while listed
+  US options only move in the regular session, so the bot checks
+  the clock before it even looks at a signal.
+- Positions stay small per symbol and long-or-flat only, because an
+  option's value can fall faster than the underlying ever moves.
 
 ## Scoring summary
 

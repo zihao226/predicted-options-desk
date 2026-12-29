@@ -1,3 +1,8 @@
+// Options desk recap, added with the entrypoint fix:
+// faster 6/24 crossover for five-minute bars, two-cycle confirmation,
+// small per-symbol cap, long-or-flat only, no leverage.
+// Deribit legs run 24/7; listed US legs wait for the regular session.
+// Orders carry the mf1.<commit8>.<n> tag so the tape matches the repo.
 // Live options trading bot starter for predicted-options-all-week-01 (Node 22+, stdlib only).
 // Runs on your own machine/server throughout the seven-day race window across five regular NYSE sessions, tagging
 // every order with client_order_id "mf1.<commit8>.<n>" for repo-to-tape attribution.
